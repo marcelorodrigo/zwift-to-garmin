@@ -27,7 +27,7 @@ jobs:
         id: python-version
         run: echo "minor=$(cut -d. -f1,2 .python-version)" >> "$GITHUB_OUTPUT"
       - name: SonarQube Scan
-        uses: SonarSource/sonarqube-scan-action@v8
+        uses: SonarSource/sonarqube-scan-action@v9
         with:
           args: -Dsonar.python.version=${{ steps.python-version.outputs.minor }}
         env:
